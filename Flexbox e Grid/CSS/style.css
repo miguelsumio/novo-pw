@@ -1,0 +1,118 @@
+:root {
+    --floresta: #17392b;
+    --salvia: #e4ecdd;
+    --ocre: #e3a72f;
+    --planeta: #c8432b;
+    --tinta: #1b2a22;
+    --branco: #fbfcf8;
+}
+/* ---------------- 2. Reset e base ---------------- */
+* {box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Figtree", system-ui, sans-serif;
+    color: var(--tinta);
+    background: var(--branco);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Bricolage Grosteque", Georgia, serif;
+    line-height: 1.1;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none;}
+
+:focus-visible {outline: 3px solid var(--ocre); outline-offset: 3px;}
+
+/* ---------------- 3. Botões ---------------- */
+.botao {
+    display: inline-block;
+    background: var(--planeta);
+    color: var(--branco);
+    padding: .75rem 1,4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    border: 0;
+    cursor: pointer;
+}
+.botao:hover { background: #a73520;}
+.botao-claro {background: transparent; color: var(--floresta); box-shadow: inset 0 0 0 2px var(--floresta);}
+.botao-claro:hover { background: var(--floresta); color: var(--branco);}
+
+/* ---------------- 4. CABEÇALHO - FLEXBOX ----------------*/
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 5w;
+    background: var(--floresta);
+    color: var(--branco);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {font-family: "bricolage grotesque", serif; font-weight:800; font-size: 1.5rem;}
+
+.menu {                           /*menu tambem é flex: itens em linha*/
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;  
+
+}
+.menu a:not(.botao):hover {color: var(--ocre)}
+
+/*----------- 5. HERO GRID ----------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4vw;
+    align-items: center;
+    padding: 6vh 5vw;
+    min-height: 88vh;
+    background: var();
+}
+
+
+.hero-texto h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; color: var(--floresta);}
+
+
+
+
+
+
+.tile {
+    display: grid;
+    place-items: center;
+    font-size: clamp(3rem, 8vw, 6rem);
+    border-radius: 1.5rem;
+}
+.t1 {grid-area: a; background: var(pimenta);}
+.t2 {grid-area: b; background: var(ocre);}
+.t3 {grid-area: c; background: var(floresta);}
+.t4 {display: none;}
+
+
+.secao {padding: 8vh, 5vw}
+.secao h2 {font-size: clamp(1.8rem, 3.5vw);}
+
+
+
+.sobre-grid {
+    display: grid;
+    grid-template-columns: repeat (3, 1fr);
+    gap: 1.5rem;
+}
+.destaque {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+    padding: 1.5rem ;
+    border-isft: 6px solid var(--ocre);
+    background: var(--salvia);
+}
+.destaque h3 { font-size: 1.4rem; color: var(--floresta)}
